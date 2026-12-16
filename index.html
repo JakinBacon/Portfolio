@@ -128,45 +128,48 @@ permalink: /
     }
     .section-heading h2 { margin: 0; font-size: 14px; font-weight: 400; letter-spacing: 4px; }
     .section-heading span { color: var(--muted); font-size: 10px; }
+
+    /* Project grid: centered, single featured project */
     .projects {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: center;
       gap: 48px 22px;
     }
-    .project { min-width: 0; }
-.project-image {
-  position: relative;
-  display: grid;
-  place-items: center;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  background: linear-gradient(140deg, #252525, #101010 60%, #1b1b1b);
-  border: 1px solid #222;
-}
-    .project-image img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
+    .project { min-width: 0; width: 100%; max-width: 760px; text-align: center; }
+    .project-image {
+      position: relative;
+      display: grid;
+      place-items: center;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: linear-gradient(140deg, #252525, #101010 60%, #1b1b1b);
+      border: 1px solid #222;
     }
-    .project:nth-child(2) .project-image { background: linear-gradient(145deg, #28251f, #111 62%, #25221c); }
-    .project:nth-child(3) .project-image { background: linear-gradient(145deg, #1c2526, #090b0b 60%, #1a1d1d); }
-    .project:nth-child(4) .project-image { background: linear-gradient(145deg, #292929, #080808 60%, #1e1e1e); }
+    .project-image img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
     .project-image span { position: relative; z-index: 1; color: #b7b7b7; font-size: 10px; letter-spacing: 4px; text-align: center; padding: 18px; }
     .project h3 { margin: 16px 0 3px; font-size: 12px; font-weight: 400; letter-spacing: 2px; text-transform: uppercase; }
     .project p { margin: 0; color: var(--muted); font-size: 10px; letter-spacing: 1.5px; }
-    .purpose { border-top: 1px solid var(--line); }
+
+    /* Purpose: centered */
+    .purpose { border-top: 1px solid var(--line); text-align: center; }
     .purpose blockquote {
-      margin: 0;
+      margin: 0 auto;
       max-width: 950px;
       font-size: clamp(20px, 3vw, 34px);
       line-height: 1.45;
       letter-spacing: .4px;
       font-weight: 400;
     }
-    .purpose p { max-width: 760px; color: #bdbdbd; letter-spacing: .4px; }
+    .purpose p { max-width: 760px; margin-left: auto; margin-right: auto; color: #bdbdbd; letter-spacing: .4px; }
+    .purpose blockquote + p { margin-top: 32px; }
+
     footer {
       display: flex;
       justify-content: space-between;
@@ -186,7 +189,7 @@ permalink: /
       .showreel { min-height: 420px; margin: 0; }
       section { padding-top: 58px; padding-bottom: 58px; }
       .about-grid { grid-template-columns: 1fr; gap: 8px; }
-      .projects { grid-template-columns: 1fr; gap: 32px; }
+      .projects { gap: 32px; }
     }
   </style>
 </head>
@@ -225,7 +228,7 @@ permalink: /
         <div>
           <h2>I'm Jakin, a film production student drawn to visual storytelling, atmosphere, and stories that connect with people.</h2>
           <p>
-            During the pandemic, I took a dive into the world of Lego stop motion, which eventually led to bigger projects and short films. Taking inspiration from Wallace and Gromit and Chicken Run I set off to make my own films. Animation requires an insane amount of dedication and focus. Each individual movement needs to be precise and intentional, so during this time I learned a lot about what it means to keep focus under pressure. 
+            During the pandemic, I took a dive into the world of Lego stop motion, which eventually led to bigger projects and short films. Taking inspiration from Wallace and Gromit and Chicken Run I set off to make my own films. Animation requires an insane amount of dedication and focus. Each individual movement needs to be precise and intentional, so during this time I learned a lot about what it means to keep focus under pressure.
           </p>
         </div>
       </div>
@@ -239,22 +242,15 @@ permalink: /
 
       <div class="projects">
         <article class="project">
-  <a class="project-image"
-     href="found-footage.html"
-     aria-label="Learn about "The Camera"">
+          <a class="project-image" href="found-footage.html" aria-label="Learn about The Camera">
+            <img src="sean_side_eye.PNG" alt="A still from the short film">
+          </a>
+          <h3>The Camera</h3>
+          <p>SHORT FILM · SUSPENSE / THRILLER</p>
+        </article>
 
-    <img
-      src="sean_side_eye.PNG"
-      alt="A still from the short film"
-    >
-
-  </a>
-
-  <h3>The Camera</h3>
-  <p>SHORT FILM · SUSPENSE / THRILLER</p>
-</article>
-
-<!--   <article class="project">
+        <!--
+        <article class="project">
           <a class="project-image" href="#contact" aria-label="LEGO stop motion project">
             <span>LEGO<br>STOP-MOTION</span>
           </a>
@@ -277,36 +273,30 @@ permalink: /
           <h3>Future Projects</h3>
           <p>CINEMATOGRAPHY · COLLABORATION</p>
         </article>
+        -->
       </div>
-    </section> --->
-        <style>
-  .center-text {<section class="purpose" id="purpose">
-    <p class="section-label">Purpose</p>
+    </section>
 
-    <blockquote>
-      “Just like the Bible shows the greatest story of all time, I want to show the world how God is still moving through my stories.”
-    </blockquote>
+    <section class="purpose" id="purpose">
+      <p class="section-label">Purpose</p>
 
-    <p> 
-      I value teamwork, creativity, and persistence. You cannot make a film without
-      a crew, much less one who does their very best and is driven to innovate.
-      I am motivated by the purpose God has given me to glorify Him through media
-      and creativity, as well as to connect with people who care about His great
-      design. It is through this purpose that I can circle back and accomplish
-      the dream that a younger me would have.
-    </p>
-    text-align: center;
+      <blockquote>
+        “Just like the Bible shows the greatest story of all time, I want to show the world how God is still moving through my stories.”
+      </blockquote>
 
-
-   }
-</style>
+      <p>
+        I value teamwork, creativity, and persistence. You cannot make a film without
+        a crew, much less one who does their very best and is driven to innovate.
+        I am motivated by the purpose God has given me to glorify Him through media
+        and creativity, as well as to connect with people who care about His great
+        design. It is through this purpose that I can circle back and accomplish
+        the dream that a younger me would have.
+      </p>
     </section>
   </main>
 
   <footer id="contact">
     <span>JAKIN HASLET · FILM PORTFOLIO</span>
-    <a href="mailto:Jakin.Haslet">GET IN TOUCH ↗</a>
+    <a href="mailto:Jakin.Haslet@gmail.com">GET IN TOUCH ↗</a>
     <span>© 2026</span>
   </footer>
-</body>
-</html>
